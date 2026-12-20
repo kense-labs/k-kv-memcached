@@ -1,6 +1,6 @@
 # k-kv-memcached
 
-K0626 · 分布式缓存 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0626 · 分布式缓存 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Memcached 批量多键查询引擎，检查键合法性与 TTL 过期时间，返回命中计数、命中位掩码与聚合值。
 
@@ -11,7 +11,7 @@ Memcached 批量多键查询引擎，检查键合法性与 TTL 过期时间，�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import kv_memcached;`：
 
 ```sh
-k add kense-labs/k-kv-memcached --version "^0.1.0"
+k add kense-labs/k-kv-memcached --version "^0.1.1"
 k lock
 k audit
 ```

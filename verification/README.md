@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `6f4edb058e666cfac150af4ac93a38c90acac310`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `c74a8cb51c75abacf6a2ab8ad90f2cfaf19a4d16`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Memcached 批量多键查询引擎，检查键合法性与 TTL 过期时间，返回命中计数、命中位掩码与聚合值。
 - [独立判据及枚举](model.k) 生成 45 个观察值，期望为真的有 18 个，为假的有 27 个。
 - 输入边界为当前时刻 0..3、查询键数 0..3 与过期键分布共 48 组多键查询。
-- 契约文件 SHA-256 为 `4c6081b34cdc0a960f770f52e2d559ee2fba4076c2ea976128c8703a64e0beb7`。
+- 契约文件 SHA-256 为 `d0cac7b5cb4081e462249a739019aa39e248d8da1b885699515fd7e4a3bff2f2`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if live && !core::is_expired(mc.exp[slot], now) {` 改为 `        if live {` 后，第 21 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `        if live && !kv_memcached_core::is_expired(mc.exp[slot], now) {` 改为 `        if live {` 后，第 21 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
