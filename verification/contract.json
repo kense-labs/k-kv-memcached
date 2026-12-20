@@ -2,7 +2,7 @@
   "scope": "Memcached 批量多键查询引擎，检查键合法性与 TTL 过期时间，返回命中计数、命中位掩码与聚合值。",
   "domain": "当前时刻 0..3、查询键数 0..3 与过期键分布共 48 组多键查询。",
   "mutant": [
-    "        if live && !core::is_expired(mc.exp[slot], now) {",
+    "        if live && !kv_memcached_core::is_expired(mc.exp[slot], now) {",
     "        if live {"
   ]
 }

@@ -1,7 +1,7 @@
 namespace kv_memcached;
 
 import std;
-import .internal.core;
+import .internal.kv_memcached_core;
 
 struct SlabCache {
     present:  bool[16] = [false; 16],
@@ -46,7 +46,7 @@ fn get_multi(mc: SlabCache&, keys: const i64[:], count: i64, now: i64) -> MultiR
     for i in 0..count {
         let slot = keys[i];
         let live = slot >= 0 && slot < 16 && mc.present[slot];
-        if live && !core::is_expired(mc.exp[slot], now) {
+        if live && !kv_memcached_core::is_expired(mc.exp[slot], now) {
             hits += 1;
             mask = mask | (1 << i);
             total += mc.vals[slot];

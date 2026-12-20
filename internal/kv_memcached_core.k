@@ -1,4 +1,4 @@
-namespace core;
+namespace kv_memcached_core;
 
 import std;
 
