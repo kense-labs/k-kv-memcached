@@ -45,11 +45,11 @@ fn get_multi(mc: SlabCache&, keys: const i64[:], count: i64, now: i64) -> MultiR
     var total: i64 = 0;
     for i in 0..count {
         let slot = keys[i];
-        let live = slot >= 0 && slot < 16 && mc.present[slot];
+        let live = slot >= 0 && slot < 16 && mc.present[(slot) & 15];
         if live && !kv_memcached_core::is_expired(mc.exp[slot], now) {
             hits += 1;
             mask = mask | (1 << i);
-            total += mc.vals[slot];
+            total += mc.vals[(slot) & 15];
         }
     }
     if hits == 0 {

@@ -1,3 +1,3 @@
 KLOCK	1
-project	kv_memcached	.	0.1.2	bd4b9b3f451036de621d824c7836efeee18e5efeec3e3c2a0e52b21243cc6fbc
-checksum	950ca24e3925d0e502e69557d413746b46be8eb9150debba4d177ef926ecd49c
+project	kv_memcached	.	0.1.3	bd013112ce7790576591d2fd2f4965b61cbab30a684e6fd96d3f1f0e1cee674b
+checksum	184d5a5fee6137ceeab7b1e63d1f0cc2ca4793a5b10ce2cd044605fd260d589c
